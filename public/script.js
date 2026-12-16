@@ -242,14 +242,24 @@
     });
   }
 
-  async function startMorph() {
+  function loadMegatronImage() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = 'images/web/megatron.png';
+    });
+  }
+
+  async function startMorph(mode = 'emblem') {
     if (reducedMotion || morphState) return;
-    const robotPts = await getRobotPoints();
+    const [robotPts, megImg] = await Promise.all([getRobotPoints(), loadMegatronImage()]);
     if (!robotPts.length) return;
 
     const textPts = sampleTextPoints(robotPts.length);
     if (!textPts.length) return;
 
+    const isIntro = mode === 'intro';
     const emblemRect = emblem ? emblem.getBoundingClientRect() : null;
     const heroRect = hero.getBoundingClientRect();
     const originX = emblemRect
@@ -261,9 +271,19 @@
 
     const particles = robotPts.map((rp, i) => {
       const tp = textPts[i % textPts.length];
+      let sx, sy;
+      if (isIntro) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 140 + Math.random() * Math.max(width, height) * 0.48;
+        sx = rp.x + Math.cos(angle) * dist;
+        sy = rp.y + Math.sin(angle) * dist;
+      } else {
+        sx = originX + (Math.random() - 0.5) * 28;
+        sy = originY + (Math.random() - 0.5) * 28;
+      }
       return {
-        sx: originX + (Math.random() - 0.5) * 28,
-        sy: originY + (Math.random() - 0.5) * 28,
+        sx,
+        sy,
         rx: rp.x,
         ry: rp.y,
         rr: rp.r,
@@ -280,16 +300,21 @@
     if (heroContent) heroContent.classList.add('morphing');
     morphState = {
       start: performance.now(),
-      particles
+      particles,
+      img: megImg,
+      intro: isIntro ? 950 : INTRO,
+      hold: isIntro ? 900 : HOLD,
+      morph: isIntro ? 1900 : MORPH,
+      settle: isIntro ? 550 : SETTLE
     };
   }
 
   if (emblem) {
-    emblem.addEventListener('click', startMorph);
+    emblem.addEventListener('click', () => startMorph('emblem'));
     emblem.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        startMorph();
+        startMorph('emblem');
       }
     });
   }
@@ -299,53 +324,9 @@
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       if (!reducedMotion) {
-        setTimeout(startMorph, 500);
+        setTimeout(() => startMorph('emblem'), 500);
       }
     });
-  }
-
-  // Initial-load Megatron pixel reveal & dissolve
-  const INTRO_IN = 950;
-  const INTRO_HOLD = 950;
-  const INTRO_OUT = 1050;
-  let introState = null;
-
-  function loadMegatronImage() {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = 'images/web/megatron.png';
-    });
-  }
-
-  async function startIntroMegatron() {
-    if (reducedMotion || morphState) return;
-    const [robotPts, megImg] = await Promise.all([getRobotPoints(), loadMegatronImage()]);
-    if (!robotPts.length) return;
-
-    const particles = robotPts.map((rp) => {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 140 + Math.random() * Math.max(width, height) * 0.48;
-      return {
-        sx: rp.x + Math.cos(angle) * dist,
-        sy: rp.y + Math.sin(angle) * dist,
-        rx: rp.x,
-        ry: rp.y,
-        ex: rp.x + (Math.random() - 0.5) * 260,
-        ey: rp.y - 100 - Math.random() * 220,
-        r: rp.r,
-        g: rp.g,
-        b: rp.b
-      };
-    });
-
-    if (heroContent) heroContent.classList.add('intro-dim');
-    introState = {
-      start: performance.now(),
-      particles,
-      img: megImg
-    };
   }
 
   function renderFrame(now) {
@@ -372,109 +353,59 @@
       }
     }
 
-    // Draw initial-load Megatron pixel reveal
-    if (introState) {
-      const elapsed = now - introState.start;
-      const total = INTRO_IN + INTRO_HOLD + INTRO_OUT;
-
-      if (elapsed >= total || morphState) {
-        introState = null;
-        if (heroContent) heroContent.classList.remove('intro-dim');
-      } else {
-        let pixelAlpha = 0.95;
-        let imgAlpha = 0;
-
-        if (elapsed < INTRO_IN) {
-          const t = easeInOutCubic(elapsed / INTRO_IN);
-          pixelAlpha = 0.95 * t;
-          if (t > 0.78) {
-            imgAlpha = ((t - 0.78) / 0.22) * 0.45;
-          }
-        } else if (elapsed < INTRO_IN + INTRO_HOLD) {
-          const ht = (elapsed - INTRO_IN) / INTRO_HOLD;
-          // Crossfade smoothly to crisp megatron.png in the middle of the hold, then back to pixels
-          const bell = Math.sin(ht * Math.PI);
-          imgAlpha = 0.45 + 0.55 * bell;
-          pixelAlpha = 0.95 * (1 - 0.65 * bell);
-        } else {
-          const ot = (elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT;
-          pixelAlpha = 0.95 * (1 - easeInOutCubic(ot));
-          imgAlpha = Math.max(0, 0.45 * (1 - ot / 0.25));
-          if (ot > 0.35 && heroContent) {
-            heroContent.classList.remove('intro-dim');
-          }
-        }
-
-        const ps = introState.particles;
-        for (let i = 0; i < ps.length; i++) {
-          const p = ps[i];
-          let x, y;
-          if (elapsed < INTRO_IN) {
-            const t = easeInOutCubic(elapsed / INTRO_IN);
-            x = p.sx + (p.rx - p.sx) * t;
-            y = p.sy + (p.ry - p.sy) * t;
-          } else if (elapsed < INTRO_IN + INTRO_HOLD) {
-            x = p.rx;
-            y = p.ry;
-          } else {
-            const t = easeInOutCubic((elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT);
-            x = p.rx + (p.ex - p.rx) * t;
-            y = p.ry + (p.ey - p.ry) * t;
-          }
-          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${pixelAlpha})`;
-          ctx.fillRect(x, y, 2.8, 2.8);
-        }
-
-        if (introState.img && imgAlpha > 0.01) {
-          const box = getRobotBox();
-          const aspect = introState.img.naturalWidth / (introState.img.naturalHeight || 1);
-          const drawH = box.size;
-          const drawW = drawH * aspect;
-          const dx = (width - drawW) / 2;
-          const dy = (height - drawH) / 2;
-          ctx.save();
-          ctx.globalAlpha = imgAlpha;
-          ctx.drawImage(introState.img, dx, dy, drawW, drawH);
-          ctx.restore();
-        }
-      }
-    }
-
-    // Draw morph easter egg
+    // Draw robot-to-title morph (runs on initial load & on emblem/brand click)
     if (morphState) {
       const elapsed = now - morphState.start;
-      const total = INTRO + HOLD + MORPH + SETTLE;
+      const { intro, hold, morph, settle, img, particles: ps } = morphState;
+      const total = intro + hold + morph + settle;
 
       if (elapsed >= total) {
         morphState = null;
         if (heroContent) heroContent.classList.remove('morphing');
       } else {
         let fade = 1;
-        if (elapsed > INTRO + HOLD + MORPH) {
-          fade = 1 - (elapsed - (INTRO + HOLD + MORPH)) / SETTLE;
+        if (elapsed > intro + hold + morph) {
+          const st = (elapsed - (intro + hold + morph)) / settle;
+          fade = 1 - st;
+          if (st > 0.15 && heroContent) {
+            heroContent.classList.remove('morphing');
+          }
         }
 
-        const ps = morphState.particles;
+        let imgAlpha = 0;
+        if (elapsed < intro) {
+          const t = easeInOutCubic(elapsed / intro);
+          if (t > 0.78) imgAlpha = ((t - 0.78) / 0.22) * 0.45;
+        } else if (elapsed < intro + hold) {
+          const ht = (elapsed - intro) / hold;
+          const bell = Math.sin(ht * Math.PI);
+          imgAlpha = 0.45 + 0.55 * bell;
+        } else {
+          const mt = (elapsed - intro - hold) / morph;
+          if (mt < 0.2) imgAlpha = 0.45 * (1 - mt / 0.2);
+        }
+
+        const pixelAlpha = fade * (1 - 0.6 * imgAlpha);
         for (let i = 0; i < ps.length; i++) {
           const p = ps[i];
           let x, y, r, g, b;
 
-          if (elapsed < INTRO) {
-            const t = easeInOutCubic(elapsed / INTRO);
+          if (elapsed < intro) {
+            const t = easeInOutCubic(elapsed / intro);
             x = p.sx + (p.rx - p.sx) * t;
             y = p.sy + (p.ry - p.sy) * t;
             r = p.rr;
             g = p.rg;
             b = p.rb;
-          } else if (elapsed < INTRO + HOLD) {
+          } else if (elapsed < intro + hold) {
             x = p.rx;
             y = p.ry;
             r = p.rr;
             g = p.rg;
             b = p.rb;
           } else {
-            const mElapsed = Math.min(MORPH, elapsed - INTRO - HOLD);
-            const t = easeInOutCubic(mElapsed / MORPH);
+            const mElapsed = Math.min(morph, elapsed - intro - hold);
+            const t = easeInOutCubic(mElapsed / morph);
             x = p.rx + (p.tx - p.rx) * t;
             y = p.ry + (p.ty - p.ry) * t;
             r = Math.round(p.rr + (p.tr - p.rr) * t);
@@ -482,8 +413,21 @@
             b = Math.round(p.rb + (p.tb - p.rb) * t);
           }
 
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${fade})`;
-          ctx.fillRect(x, y, 2.5, 2.5);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${pixelAlpha})`;
+          ctx.fillRect(x, y, 2.7, 2.7);
+        }
+
+        if (img && imgAlpha > 0.01) {
+          const box = getRobotBox();
+          const aspect = img.naturalWidth / (img.naturalHeight || 1);
+          const drawH = box.size;
+          const drawW = drawH * aspect;
+          const dx = (width - drawW) / 2;
+          const dy = (height - drawH) / 2;
+          ctx.save();
+          ctx.globalAlpha = imgAlpha;
+          ctx.drawImage(img, dx, dy, drawW, drawH);
+          ctx.restore();
         }
       }
     }
@@ -494,7 +438,7 @@
   }
 
   if (!reducedMotion) {
-    startIntroMegatron();
+    startMorph('intro');
     requestAnimationFrame(renderFrame);
   }
 })();
