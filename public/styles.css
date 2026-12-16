@@ -619,13 +619,17 @@ a {
   gap: 2rem;
 }
 
+.objectives-stage {
+  grid-template-columns: 0.8fr 1.5fr 0.8fr;
+}
+
 .bot-col {
   display: flex;
   justify-content: center;
 }
 
 .bot-img {
-  max-height: 520px;
+  max-height: 460px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.75));
@@ -664,13 +668,14 @@ blockquote:hover {
     grid-template-columns: 1fr 1fr;
   }
 
-  .taglines-col {
+  .taglines-col,
+  .objectives-stage .objectives {
     grid-column: 1 / -1;
     order: -1;
   }
 
   .bot-img {
-    max-height: 360px;
+    max-height: 320px;
   }
 }
 

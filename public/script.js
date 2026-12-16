@@ -294,6 +294,39 @@
     });
   }
 
+  // Initial-load Megatron pixel reveal & dissolve
+  const INTRO_IN = 950;
+  const INTRO_HOLD = 650;
+  const INTRO_OUT = 1100;
+  let introState = null;
+
+  async function startIntroMegatron() {
+    if (reducedMotion || morphState) return;
+    const robotPts = await getRobotPoints();
+    if (!robotPts.length) return;
+
+    const particles = robotPts.map((rp) => {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 120 + Math.random() * Math.max(width, height) * 0.45;
+      return {
+        sx: rp.x + Math.cos(angle) * dist,
+        sy: rp.y + Math.sin(angle) * dist,
+        rx: rp.x,
+        ry: rp.y,
+        ex: rp.x + (Math.random() - 0.5) * 180,
+        ey: rp.y - 80 - Math.random() * 180,
+        r: rp.r,
+        g: rp.g,
+        b: rp.b
+      };
+    });
+
+    introState = {
+      start: performance.now(),
+      particles
+    };
+  }
+
   function renderFrame(now) {
     ctx.clearRect(0, 0, width, height);
 
@@ -315,6 +348,43 @@
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
+      }
+    }
+
+    // Draw initial-load Megatron pixel reveal
+    if (introState) {
+      const elapsed = now - introState.start;
+      const total = INTRO_IN + INTRO_HOLD + INTRO_OUT;
+
+      if (elapsed >= total || morphState) {
+        introState = null;
+      } else {
+        let alpha = 0.72;
+        if (elapsed < INTRO_IN) {
+          alpha = 0.72 * easeInOutCubic(elapsed / INTRO_IN);
+        } else if (elapsed > INTRO_IN + INTRO_HOLD) {
+          alpha = 0.72 * (1 - (elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT);
+        }
+
+        const ps = introState.particles;
+        for (let i = 0; i < ps.length; i++) {
+          const p = ps[i];
+          let x, y;
+          if (elapsed < INTRO_IN) {
+            const t = easeInOutCubic(elapsed / INTRO_IN);
+            x = p.sx + (p.rx - p.sx) * t;
+            y = p.sy + (p.ry - p.sy) * t;
+          } else if (elapsed < INTRO_IN + INTRO_HOLD) {
+            x = p.rx;
+            y = p.ry;
+          } else {
+            const t = easeInOutCubic((elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT);
+            x = p.rx + (p.ex - p.rx) * t;
+            y = p.ry + (p.ey - p.ry) * t;
+          }
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${alpha})`;
+          ctx.fillRect(x, y, 2.5, 2.5);
+        }
       }
     }
 
@@ -372,6 +442,7 @@
   }
 
   if (!reducedMotion) {
+    startIntroMegatron();
     requestAnimationFrame(renderFrame);
   }
 })();
