@@ -40,7 +40,7 @@
 
   // 2. Scroll Reveal
   const revealTargets = document.querySelectorAll(
-    '.card, .day, blockquote, .objectives li, .history div'
+    '.card, .day, .venue-photo, blockquote, .objectives li, .history div'
   );
 
   if (reducedMotion || !('IntersectionObserver' in window)) {

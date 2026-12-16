@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arch Summit 2027//Data Analytics & AI Architects//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Arch Summit 2027
+BEGIN:VEVENT
+UID:arch-summit-2027-day1@cncarchevents.com
+DTSTAMP:20261216T180000Z
+DTSTART:20270120T150000Z
+DTEND:20270120T233000Z
+SUMMARY:Arch Summit 2027 - Day 1 & Happy Hour
+LOCATION:Centene University\, 7501 Maryland Ave\, Clayton\, MO 63105 & MS Teams
+DESCRIPTION:Arch Summit 2027 Day 1 (9:00 AM - 4:30 PM CST) followed by Happy Hour (4:30 PM - 5:30 PM CST). More details at https://www.cncarchevents.com
+URL:https://www.cncarchevents.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:arch-summit-2027-day2@cncarchevents.com
+DTSTAMP:20261216T180000Z
+DTSTART:20270121T150000Z
+DTEND:20270121T203000Z
+SUMMARY:Arch Summit 2027 - Day 2
+LOCATION:Centene University\, 7501 Maryland Ave\, Clayton\, MO 63105 & MS Teams
+DESCRIPTION:Arch Summit 2027 Day 2 (9:00 AM - 2:30 PM CST). More details at https://www.cncarchevents.com
+URL:https://www.cncarchevents.com
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

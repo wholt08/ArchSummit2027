@@ -880,9 +880,75 @@ blockquote:hover {
   text-decoration: underline;
 }
 
+.inline-link {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(25, 212, 255, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.inline-link:hover,
+.inline-link:focus-visible {
+  color: #ffffff;
+  border-bottom-color: var(--cyan);
+}
+
+/* Venue & Campus Guide */
+.venue-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.venue-photo {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.7s ease;
+}
+
+.venue-photo:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 12px 26px rgba(25, 212, 255, 0.14);
+}
+
+.venue-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.venue-photo figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--border-soft);
+}
+
+.venue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .venue-gallery,
+  .venue-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Scroll Reveal */
 .card,
 .day,
+.venue-photo,
 blockquote,
 .objectives li,
 .history div {
@@ -893,6 +959,7 @@ blockquote,
 
 .card.show,
 .day.show,
+.venue-photo.show,
 blockquote.show,
 .objectives li.show,
 .history div.show {
