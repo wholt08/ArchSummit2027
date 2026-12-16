@@ -302,10 +302,10 @@
       start: performance.now(),
       particles,
       img: megImg,
-      intro: isIntro ? 950 : INTRO,
-      hold: isIntro ? 900 : HOLD,
-      morph: isIntro ? 1900 : MORPH,
-      settle: isIntro ? 550 : SETTLE
+      intro: isIntro ? 650 : INTRO,
+      hold: isIntro ? 700 : HOLD,
+      morph: isIntro ? 1250 : MORPH,
+      settle: isIntro ? 450 : SETTLE
     };
   }
 
@@ -438,7 +438,16 @@
   }
 
   if (!reducedMotion) {
-    startMorph('intro');
+    let introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem('arch27_intro_seen') === '1';
+      if (!introSeen) sessionStorage.setItem('arch27_intro_seen', '1');
+    } catch (_) {
+      // Ignore storage errors in restricted contexts
+    }
+    if (!introSeen) {
+      startMorph('intro');
+    }
     requestAnimationFrame(renderFrame);
   }
 })();
