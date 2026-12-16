@@ -131,7 +131,7 @@
     const titleSize = Math.min(Math.max(width * 0.095, 42), 124);
     const yearSize = titleSize * 0.44;
     const cx = off.width / 2;
-    const cy = off.height / 2;
+    const cy = getHeroFocusY();
 
     octx.textAlign = 'center';
     octx.textBaseline = 'middle';
@@ -177,11 +177,18 @@
     return selected;
   }
 
+  function getHeroFocusY() {
+    return width < 768 ? Math.max(height * 0.4, 210) : height * 0.5;
+  }
+
   function getRobotBox() {
-    const dim = Math.min(width * 0.72, height * 0.72, 520);
+    const dim = width < 768
+      ? Math.min(width * 0.82, height * 0.46, 420)
+      : Math.min(width * 0.72, height * 0.72, 520);
+    const cy = getHeroFocusY();
     return {
       x: (width - dim) / 2,
-      y: (height - dim) / 2,
+      y: Math.max(64, cy - dim / 2),
       size: dim
     };
   }
@@ -192,7 +199,7 @@
       const { w, h, d } = window.ROBOT;
       const scale = box.size / Math.max(w, h);
       const ox = (width - w * scale) / 2;
-      const oy = (height - h * scale) / 2;
+      const oy = box.y + (box.size - h * scale) / 2;
       const pts = [];
       for (let i = 0; i < d.length; i += 5) {
         pts.push({
@@ -423,7 +430,7 @@
           const drawH = box.size;
           const drawW = drawH * aspect;
           const dx = (width - drawW) / 2;
-          const dy = (height - drawH) / 2;
+          const dy = box.y;
           ctx.save();
           ctx.globalAlpha = imgAlpha;
           ctx.drawImage(img, dx, dy, drawW, drawH);

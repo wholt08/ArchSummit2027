@@ -116,6 +116,7 @@ a {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,6 +154,7 @@ a {
   position: relative;
   z-index: 3;
   max-width: 960px;
+  width: 100%;
   transition: opacity 0.5s ease;
 }
 
@@ -291,16 +293,16 @@ a {
 
 /* Countdown */
 .countdown {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+  max-width: 448px;
+  width: 100%;
   margin: 0 auto 2.25rem;
 }
 
 .cd-box {
-  min-width: 96px;
-  padding: 0.9rem 1.1rem;
+  padding: 0.9rem 0.5rem;
   background: rgba(18, 26, 46, 0.85);
   border: 1px solid rgba(25, 212, 255, 0.45);
   border-radius: 8px;
@@ -326,6 +328,7 @@ a {
 }
 
 .countdown-live {
+  grid-column: 1 / -1;
   padding: 1rem 1.75rem;
   background: rgba(18, 26, 46, 0.9);
   border: 1px solid var(--cyan);
@@ -895,6 +898,116 @@ blockquote.show,
 .history div.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Mobile Optimization */
+@media (max-width: 640px) {
+  .nav-inner {
+    padding: 0.7rem 1rem;
+  }
+
+  .brand {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero {
+    padding: 4.75rem 1rem 2.5rem;
+  }
+
+  .hero-emblem {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 0.85rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-year {
+    margin: 0.2rem 0 0.45rem;
+    letter-spacing: 0.45em;
+    text-indent: 0.45em;
+  }
+
+  .hero-tagline {
+    margin-bottom: 1rem;
+  }
+
+  .meta-row {
+    gap: 0.35rem 0.6rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.8rem;
+  }
+
+  .countdown {
+    gap: 0.5rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .cd-box {
+    padding: 0.65rem 0.25rem;
+  }
+
+  .cd-num {
+    font-size: clamp(1.35rem, 6vw, 1.85rem);
+  }
+
+  .cd-label {
+    margin-top: 0.25rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+  }
+
+  .section {
+    padding: 3.25rem 1rem;
+  }
+
+  .section-title {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-lead {
+    margin-bottom: 1.75rem;
+    font-size: 0.96rem;
+  }
+
+  .specs-grid {
+    margin-bottom: 2.5rem;
+  }
+
+  .spec-tile {
+    padding: 1.25rem 1.1rem;
+  }
+
+  .spec-value {
+    font-size: 1.75rem;
+  }
+
+  .card,
+  .day {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .banner-band {
+    padding: 4.5rem 1.1rem;
+  }
+
+  .bot-img {
+    max-height: 240px;
+  }
 }
 
 /* Reduced Motion */
