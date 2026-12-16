@@ -177,10 +177,20 @@
     return selected;
   }
 
+  function getRobotBox() {
+    const dim = Math.min(width * 0.72, height * 0.72, 520);
+    return {
+      x: (width - dim) / 2,
+      y: (height - dim) / 2,
+      size: dim
+    };
+  }
+
   function getRobotPoints() {
+    const box = getRobotBox();
     if (window.ROBOT && Array.isArray(window.ROBOT.d) && window.ROBOT.d.length >= 5) {
       const { w, h, d } = window.ROBOT;
-      const scale = Math.min(width * 0.55, height * 0.55, 360) / Math.max(w, h);
+      const scale = box.size / Math.max(w, h);
       const ox = (width - w * scale) / 2;
       const oy = (height - h * scale) / 2;
       const pts = [];
@@ -200,14 +210,14 @@
     return new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
-        const size = 64;
+        const size = 96;
         const off = document.createElement('canvas');
         off.width = size;
         off.height = size;
         const octx = off.getContext('2d');
         octx.drawImage(img, 0, 0, size, size);
         const data = octx.getImageData(0, 0, size, size).data;
-        const scale = Math.min(width * 0.55, height * 0.55, 360) / size;
+        const scale = box.size / size;
         const ox = (width - size * scale) / 2;
         const oy = (height - size * scale) / 2;
         const pts = [];
@@ -296,34 +306,45 @@
 
   // Initial-load Megatron pixel reveal & dissolve
   const INTRO_IN = 950;
-  const INTRO_HOLD = 650;
-  const INTRO_OUT = 1100;
+  const INTRO_HOLD = 950;
+  const INTRO_OUT = 1050;
   let introState = null;
+
+  function loadMegatronImage() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = 'images/web/megatron.png';
+    });
+  }
 
   async function startIntroMegatron() {
     if (reducedMotion || morphState) return;
-    const robotPts = await getRobotPoints();
+    const [robotPts, megImg] = await Promise.all([getRobotPoints(), loadMegatronImage()]);
     if (!robotPts.length) return;
 
     const particles = robotPts.map((rp) => {
       const angle = Math.random() * Math.PI * 2;
-      const dist = 120 + Math.random() * Math.max(width, height) * 0.45;
+      const dist = 140 + Math.random() * Math.max(width, height) * 0.48;
       return {
         sx: rp.x + Math.cos(angle) * dist,
         sy: rp.y + Math.sin(angle) * dist,
         rx: rp.x,
         ry: rp.y,
-        ex: rp.x + (Math.random() - 0.5) * 180,
-        ey: rp.y - 80 - Math.random() * 180,
+        ex: rp.x + (Math.random() - 0.5) * 260,
+        ey: rp.y - 100 - Math.random() * 220,
         r: rp.r,
         g: rp.g,
         b: rp.b
       };
     });
 
+    if (heroContent) heroContent.classList.add('intro-dim');
     introState = {
       start: performance.now(),
-      particles
+      particles,
+      img: megImg
     };
   }
 
@@ -358,12 +379,30 @@
 
       if (elapsed >= total || morphState) {
         introState = null;
+        if (heroContent) heroContent.classList.remove('intro-dim');
       } else {
-        let alpha = 0.72;
+        let pixelAlpha = 0.95;
+        let imgAlpha = 0;
+
         if (elapsed < INTRO_IN) {
-          alpha = 0.72 * easeInOutCubic(elapsed / INTRO_IN);
-        } else if (elapsed > INTRO_IN + INTRO_HOLD) {
-          alpha = 0.72 * (1 - (elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT);
+          const t = easeInOutCubic(elapsed / INTRO_IN);
+          pixelAlpha = 0.95 * t;
+          if (t > 0.78) {
+            imgAlpha = ((t - 0.78) / 0.22) * 0.45;
+          }
+        } else if (elapsed < INTRO_IN + INTRO_HOLD) {
+          const ht = (elapsed - INTRO_IN) / INTRO_HOLD;
+          // Crossfade smoothly to crisp megatron.png in the middle of the hold, then back to pixels
+          const bell = Math.sin(ht * Math.PI);
+          imgAlpha = 0.45 + 0.55 * bell;
+          pixelAlpha = 0.95 * (1 - 0.65 * bell);
+        } else {
+          const ot = (elapsed - INTRO_IN - INTRO_HOLD) / INTRO_OUT;
+          pixelAlpha = 0.95 * (1 - easeInOutCubic(ot));
+          imgAlpha = Math.max(0, 0.45 * (1 - ot / 0.25));
+          if (ot > 0.35 && heroContent) {
+            heroContent.classList.remove('intro-dim');
+          }
         }
 
         const ps = introState.particles;
@@ -382,8 +421,21 @@
             x = p.rx + (p.ex - p.rx) * t;
             y = p.ry + (p.ey - p.ry) * t;
           }
-          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${alpha})`;
-          ctx.fillRect(x, y, 2.5, 2.5);
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${pixelAlpha})`;
+          ctx.fillRect(x, y, 2.8, 2.8);
+        }
+
+        if (introState.img && imgAlpha > 0.01) {
+          const box = getRobotBox();
+          const aspect = introState.img.naturalWidth / (introState.img.naturalHeight || 1);
+          const drawH = box.size;
+          const drawW = drawH * aspect;
+          const dx = (width - drawW) / 2;
+          const dy = (height - drawH) / 2;
+          ctx.save();
+          ctx.globalAlpha = imgAlpha;
+          ctx.drawImage(introState.img, dx, dy, drawW, drawH);
+          ctx.restore();
         }
       }
     }
