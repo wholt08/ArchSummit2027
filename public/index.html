@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arch Summit 2027 | Architects, Roll Out!</title>
+  <meta name="description" content="Arch Summit 2027 - January 20-21, St. Louis (Clayton) and virtual on MS Teams.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" id="nav-brand" aria-label="Arch Summit 2027 home">
+        <img src="images/web/emblem-red.png" alt="" class="brand-emblem">
+        <span class="brand-text">ARCH SUMMIT <span class="red">2027</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#details">Details</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#theme">Theme</a>
+        <a href="#attend">Attend</a>
+        <a href="#coming-soon">Coming Soon</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <canvas id="sparks" aria-hidden="true"></canvas>
+
+      <div class="hero-content" id="hero-content">
+        <img
+          src="images/web/emblem-red.png"
+          alt="Arch Summit 2027 emblem"
+          class="hero-emblem"
+          id="hero-emblem"
+          role="button"
+          tabindex="0"
+          aria-label="Roll out"
+        >
+        <p class="eyebrow">Data &amp; Analytics Architecture presents</p>
+        <h1 class="glitch" data-text="Arch Summit">Arch Summit</h1>
+        <p class="hero-year">2027</p>
+        <p class="hero-tagline">&ldquo;Architects, Roll Out!&rdquo;</p>
+
+        <div class="meta-row">
+          <span>Wed Jan 20 &ndash; Thu Jan 21, 2027</span>
+          <span class="diamond" aria-hidden="true"></span>
+          <span>Centene University, Clayton (St. Louis), Missouri</span>
+          <span class="diamond" aria-hidden="true"></span>
+          <span>MS Teams (Virtual)</span>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">--</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">--</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">--</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">--</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#details" class="btn btn-primary">Event Details</a>
+          <a href="#schedule" class="btn">View Schedule</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details / Mission Briefing -->
+    <section id="details" class="section">
+      <div class="container">
+        <h2 class="section-title">Mission Briefing</h2>
+
+        <div class="specs-grid">
+          <div class="spec-tile">
+            <span class="spec-label">01 When</span>
+            <span class="spec-value">Jan 20&ndash;21</span>
+            <p class="spec-desc">Wed &amp; Thu, 2027<br>Day 1: 9:00&ndash;4:30 &middot; Day 2: 9:00&ndash;2:30</p>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label">02 Where</span>
+            <span class="spec-value">Clayton</span>
+            <p class="spec-desc">Centene University<br>St. Louis, Missouri</p>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label">03 Join Remotely</span>
+            <span class="spec-value">MS Teams</span>
+            <p class="spec-desc">Main sessions are streamed to virtual attendees. Link coming soon.</p>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label">04 Format</span>
+            <span class="spec-value">Hands-on</span>
+            <p class="spec-desc">Classroom-style main room, plus breakouts, workshops &amp; demos. Happy hour Wednesday.</p>
+          </div>
+        </div>
+
+        <div class="objectives-wrap">
+          <h3 class="sub-title">What we&rsquo;re here to do</h3>
+          <ol class="objectives">
+            <li><strong>Connect</strong> our work to our organization&rsquo;s goals and priorities</li>
+            <li><strong>Collaborate</strong> across teams and build engagement</li>
+            <li><strong>Learn</strong> &ndash; grow knowledge and skills with shared patterns and guidance</li>
+            <li><strong>Align</strong> on our Cloud transition and Data/Platform plans</li>
+            <li><strong>Demonstrate</strong> business value, AI &amp; analytics trends, and cost optimization</li>
+            <li><strong>Have fun</strong> &ndash; good food, great sessions, an enjoyable theme and evening activities</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentative Schedule -->
+    <section id="schedule" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Tentative Schedule</h2>
+
+        <div class="schedule-grid">
+          <article class="day">
+            <div class="day-head">
+              <span class="day-date">Tue Jan 19</span>
+            </div>
+            <ul class="day-list">
+              <li>Travel for event attendees.</li>
+            </ul>
+          </article>
+
+          <article class="day featured">
+            <div class="day-head">
+              <span class="day-date">Wed Jan 20</span>
+              <span class="day-pill">Day 1</span>
+            </div>
+            <ul class="day-list">
+              <li><span class="time">9:00&ndash;4:30</span> Event Day 1 (STL &amp; Remote)</li>
+              <li><span class="time">4:30&ndash;5:30</span> Happy Hour (STL)</li>
+            </ul>
+          </article>
+
+          <article class="day featured">
+            <div class="day-head">
+              <span class="day-date">Thu Jan 21</span>
+              <span class="day-pill">Day 2</span>
+            </div>
+            <ul class="day-list">
+              <li><span class="time">9:00&ndash;2:30</span> Event Day 2 (STL &amp; Remote)</li>
+              <li>Travel home</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="section-note">Detailed session agenda: coming soon</p>
+      </div>
+    </section>
+
+    <!-- Theme -->
+    <section id="theme" class="section">
+      <div class="container">
+        <h2 class="section-title">The Theme: Transformers</h2>
+        <p class="section-lead">More than meets the eye. This year, architects transform &ndash; and robots in disguise are welcome.</p>
+
+        <div class="theme-stage">
+          <div class="bot-col bot-left">
+            <img src="images/web/optimus.png" alt="Heroic red and blue mecha commander" class="bot-img">
+          </div>
+
+          <div class="taglines-col">
+            <blockquote>&ldquo;Architects, Roll Out!&rdquo;</blockquote>
+            <blockquote>&ldquo;Until All Are One&rdquo;</blockquote>
+            <blockquote>&ldquo;Transform and Roll Out!&rdquo;</blockquote>
+            <blockquote>&ldquo;Transforming Our Future Together&rdquo;</blockquote>
+          </div>
+
+          <div class="bot-col bot-right">
+            <img src="images/web/bumblebee.png" alt="Agile yellow and black mecha scout" class="bot-img">
+          </div>
+        </div>
+
+        <p class="section-note">Final tagline to be announced.</p>
+      </div>
+    </section>
+
+    <!-- Who's Attending -->
+    <section id="attend" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Who&rsquo;s Attending</h2>
+
+        <div class="attend-grid">
+          <article class="card">
+            <h3>In Person &ndash; St. Louis</h3>
+            <ul class="card-list">
+              <li>DnA Strategy, Solution, Information &amp; Data Architecture</li>
+              <li>DnA federated architecture program members</li>
+              <li>Data + AI architects</li>
+              <li>Select technical leads from DnA teams</li>
+              <li>DnA leadership</li>
+              <li>Designated guests, speakers &amp; presenters</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Remote &ndash; MS Teams</h3>
+            <ul class="card-list">
+              <li>In-person invitees who cannot travel</li>
+              <li>People leaders</li>
+              <li>Planning team</li>
+              <li>Architecture team members</li>
+              <li>Data Architecture team volunteers</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Band -->
+    <section class="banner-band" aria-label="Event callout">
+      <div class="banner-inner">
+        <p class="banner-eyebrow">More than meets the eye</p>
+        <h2 class="banner-heading">Roll out with us.</h2>
+      </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section id="coming-soon" class="section">
+      <div class="container">
+        <h2 class="section-title">Incoming Transmission</h2>
+        <p class="section-lead">More is on the way. Check back soon.</p>
+
+        <div class="soon-grid">
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Speakers</h3>
+            <p>Keynotes, fireside chats &amp; panels</p>
+          </article>
+
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Full Agenda</h3>
+            <p>Sessions, workshops &amp; demos</p>
+          </article>
+
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Maps &amp; Rooms</h3>
+            <p>Find your way around Centene University</p>
+          </article>
+
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Parking &amp; Travel</h3>
+            <p>Where to park, where to stay</p>
+          </article>
+
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Registration</h3>
+            <p>Sign-up and badge info</p>
+          </article>
+
+          <article class="card soon">
+            <span class="soon-badge">Soon</span>
+            <h3>Virtual Access</h3>
+            <p>MS Teams join details</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Legacy of Themes</h2>
+
+        <div class="history">
+          <div class="history-current">
+            <span class="hist-year">2027</span>
+            <span class="hist-desc">Transformers</span>
+          </div>
+          <div>
+            <span class="hist-year">2026</span>
+            <span class="hist-desc">Pirates &ndash; Set sail for insights</span>
+          </div>
+          <div>
+            <span class="hist-year">2025</span>
+            <span class="hist-desc">Mission Impossible &ndash; Mission Possible: Bold Simplicity</span>
+          </div>
+          <div>
+            <span class="hist-year">2024</span>
+            <span class="hist-desc">LEGO &amp; Racing</span>
+          </div>
+          <div>
+            <span class="hist-year">2023</span>
+            <span class="hist-desc">Indiana Jones &amp; Galaxy Quest</span>
+          </div>
+          <div>
+            <span class="hist-year">2022</span>
+            <span class="hist-desc">Star Wars</span>
+          </div>
+          <div>
+            <span class="hist-year">2021</span>
+            <span class="hist-desc">Back to the Future</span>
+          </div>
+          <div>
+            <span class="hist-year">2020</span>
+            <span class="hist-desc">Space X</span>
+          </div>
+          <div>
+            <span class="hist-year">2019</span>
+            <span class="hist-desc">St. Louis Arch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-main">Arch Summit 2027 &middot; Jan 20&ndash;21 &middot; St. Louis &ndash; Clayton &amp; Virtual</p>
+      <p class="footer-sub">Internal event &middot; Questions? Contact the Arch Summit planning team.</p>
+      <p class="footer-links">
+        <a href="https://centene.sharepoint.com/teams/EDASArchitectureEvents/Shared%20Documents/Recordings/2027%20Architecture%20Summit" target="_blank" rel="noopener noreferrer">recordings</a>
+        &middot;
+        <a href="https://centene.sharepoint.com/teams/EDASArchitectureEvents/Shared%20Documents/Presentations/2027%20Architecture%20Summit" target="_blank" rel="noopener noreferrer">presentations</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="robot.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

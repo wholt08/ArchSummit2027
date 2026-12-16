@@ -1,0 +1,13 @@
+stages:
+  - pages
+
+pages:
+  stage: pages
+  image: artifactory-aws.centene.com/centene-base-containers/utility-images/gitlab-ci-default-ubuntu:noble
+  script:
+    - echo "Publishing static site from public/"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
